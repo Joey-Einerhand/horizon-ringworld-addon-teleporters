@@ -10,9 +10,9 @@ pub mod transmitter;
 
 use mod_api::{
     BlockEntityPart, BlockEntityTickEvent, BlockEntityTickReply, BlockEntityTicksEvent, BlockPart, ClientHost, Command,
-    Flow, Hooks, Host, InteractionResult, MenuContainer, MenuPart, MenuSlotRulesEvent, ModContainer, RegisterCommandsEvent, Registrar,
+    Flow, Hooks, Host, HostSide, InteractionResult, MenuContainer, MenuPart, MenuSlotRulesEvent, ModContainer, RegisterCommandsEvent, Registrar,
     RegistrationContext, RunModCommandEvent, Screen, ScreenDrawEvent, ScreenEvent, ScreenSlot, ServerHost,
-    ServerStoppedEvent, ServerStoppingEvent, ServerTickEvent, ServerTickPhase, Text, UseWithoutItemEvent,
+    ServerStoppedEvent, ServerStoppingEvent, ServerTickEvent, ServerTickPhase, Text, UseItemOnBlockEvent, UsePhase, UseWithoutItemEvent,
 };
 
 pub const MOD_ID: &str = "ringworld_teleports";
@@ -96,6 +96,21 @@ impl Hooks for Teleports {
         r.block_entity_part(&entity, Transmitter).expect("the mod's own block entity type");
         r.menu_part(MENU, DiscSlot);
         let _ = transmitter::DUST.set(r.particle_key("minecraft:dust"));
+    }
+
+    /// The client knows too that a click on a receiver is taken: else it draws the block in the hand as placed.
+    fn use_item_on_block(&self, host: HostSide, event: &mut UseItemOnBlockEvent<'_>) -> Flow {
+        let HostSide::Client(host) = host else { return Flow::Continue };
+        if event.phase != UsePhase::Block {
+            return Flow::Continue;
+        }
+        let level = host.local_player().and_then(|p| p.entity().level(&*host));
+        let block = level.and_then(|l| l.block_state(&*host, event.click.pos)).map(|s| s.block().id(&*host));
+        if block.as_deref() != Some(landmark::RECEIVER) {
+            return Flow::Continue;
+        }
+        *event.cancellation_result = InteractionResult::Success;
+        Flow::Cancel
     }
 
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
