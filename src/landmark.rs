@@ -67,8 +67,9 @@ pub fn platform([x, z]: [i32; 2], floor: i32, afloat: bool) -> (Vec<Run>, [i32; 
         runs.put(corner, floor + 3, 1, LAMP);
         runs.put(corner, floor + 4, 1, CAP);
     }
-    runs.put([0, 0], floor + 1, 1, RECEIVER);
-    (runs.out, [x, floor + 1, z])
+    // Level with the floor round it.
+    runs.put([0, 0], floor, 1, RECEIVER);
+    (runs.out, [x, floor, z])
 }
 
 /// The chamber with its floor at `floor`, its shaft up to a collar on the ground whose top block is
@@ -108,8 +109,9 @@ pub fn chamber([x, z]: [i32; 2], floor: i32, ground: i32) -> (Vec<Run>, [i32; 3]
     }
     runs.put([0, SHAFT_Z], top + 1, 3, AIR);
     runs.put([0, SHAFT_Z], floor + 1, top - floor, LADDER);
-    runs.put([0, 0], floor + 1, 1, RECEIVER);
-    (runs.out, [x, floor + 1, z])
+    // Level with the floor round it.
+    runs.put([0, 0], floor, 1, RECEIVER);
+    (runs.out, [x, floor, z])
 }
 
 #[cfg(test)]
@@ -133,10 +135,10 @@ mod tests {
             let (runs, pad) = platform([40, -8], 70, afloat);
             fits_its_chunk(&runs);
             let blocks = built(&runs);
-            assert_eq!((pad, blocks[&pad]), ([40, 71, -8], RECEIVER));
+            assert_eq!((pad, blocks[&pad]), ([40, 70, -8], RECEIVER));
             assert_eq!(blocks.values().filter(|b| **b == RECEIVER).count(), 1);
-            assert_eq!([72, 73].map(|y| blocks[&[40, y, -8]]), [AIR, AIR]);
-            assert_ne!(blocks[&[40, 70, -8]], AIR);
+            assert_eq!([71, 72].map(|y| blocks[&[40, y, -8]]), [AIR, AIR]);
+            assert_eq!(blocks[&[41, 70, -8]], FLOOR);
             assert_eq!(blocks[&[42, 73, -6]], LAMP);
         }
     }

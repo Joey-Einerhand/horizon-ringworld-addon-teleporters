@@ -10,7 +10,6 @@ use mod_api::{
     LevelRef, PlayerRef, ServerHost, SoundSource, StateConstraint, Text,
 };
 use ringworld::api::{self, Marker, Ring, Segment};
-use std::collections::BTreeMap;
 use std::sync::Mutex;
 
 pub const OVERWORLD: &str = "minecraft:overworld";
@@ -21,8 +20,6 @@ const CHECK_TICKS: u64 = 20;
 const NEAR: f64 = 40.0;
 /// Spots looked at in one check.
 const SPOTS_PER_CHECK: usize = 8;
-/// Between two discs for one player, in ticks.
-const DISC_WAIT: u64 = 20;
 /// How long a receiver stays lit after an arrival, in ticks.
 const LIT: u64 = 30;
 /// The steepest ground a platform is put on, from its lowest to its highest block.
@@ -36,8 +33,6 @@ struct Live {
     segments: Vec<Segment>,
     /// Lit pads and when they go out.
     lit: Vec<([i32; 3], u64)>,
-    /// When each player last took a disc.
-    took: BTreeMap<u128, u64>,
 }
 
 static LIVE: Mutex<Live> = Mutex::new(new());
@@ -50,7 +45,6 @@ const fn new() -> Live {
         sites: Vec::new(),
         segments: Vec::new(),
         lit: Vec::new(),
-        took: BTreeMap::new(),
     }
 }
 
@@ -294,12 +288,7 @@ pub fn give_disc(host: &mut dyn ServerHost, player: PlayerRef, pos: [i32; 3]) {
     let Some(ring) = api::ring() else { return };
     let pad = [ring.wrap_x(pos[0]), pos[1], pos[2]];
     let (site, sites) = {
-        let mut live = LIVE.lock().unwrap();
-        let now = live.tick;
-        if live.took.get(&player.uuid()).is_some_and(|t| now < t + DISC_WAIT) {
-            return;
-        }
-        live.took.insert(player.uuid(), now);
+        let live = LIVE.lock().unwrap();
         let site = live.sites.iter().find(|s| s.pad == Some(pad)).cloned();
         (site, live.sites.len())
     };

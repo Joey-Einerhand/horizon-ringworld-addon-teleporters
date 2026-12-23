@@ -18,8 +18,6 @@ pub const CHARGE: u64 = 30;
 const COOLDOWN: u64 = 60;
 /// How often a pad for mobs or items looks for some, in ticks: it goes through every entity.
 const LOOK: u64 = 5;
-/// The top of a pad's plate, in blocks.
-const PLATE: f64 = 0.125;
 
 pub static DUST: OnceLock<ParticleKey> = OnceLock::new();
 const AMBER: [f32; 3] = [1.0, 0.62, 0.12];
@@ -194,12 +192,14 @@ fn send(host: &mut dyn ServerHost, from: LevelRef, passenger: &Passenger, link: 
         return false;
     }
     let [x, y, z] = link.pad;
+    // Where one who arrives has their feet.
+    let over = [x, y + 1, z];
     if !to.load_chunk(host, [x >> 4, z >> 4]) {
         return false;
     }
     let free = |pos: [i32; 3]| free(&*host, to, pos);
-    let Some([sx, sy, sz]) = safe_spot(link.pad, free) else { return false };
-    let height = f64::from(sy) + if [sx, sy, sz] == [x, y, z] { PLATE } else { 0.0 };
+    let Some([sx, sy, sz]) = safe_spot(over, free) else { return false };
+    let height = f64::from(sy);
     let same = from.dimension_id() == OVERWORLD;
     let entity = passenger.entity;
     let sent = if same {
@@ -212,8 +212,8 @@ fn send(host: &mut dyn ServerHost, from: LevelRef, passenger: &Passenger, link: 
     };
     if sent {
         receivers::light(host, link.pad);
-        play(host, to, "arrive", link.pad);
-        dust(host, to, link.pad, CYAN, 30);
+        play(host, to, "arrive", over);
+        dust(host, to, over, CYAN, 30);
     }
     sent
 }
@@ -226,20 +226,19 @@ fn free(host: &dyn ServerHost, level: LevelRef, [x, y, z]: [i32; 3]) -> (bool, b
         _ => None,
     };
     let empty = |y: i32| boxes(y).is_some_and(|b| b.is_empty());
-    let plate = |y: i32| boxes(y).is_some_and(|b| b.iter().all(|b| b[4] <= PLATE));
     let ground = boxes(y - 1).is_some_and(|b| b.iter().any(|b| b[4] >= 1.0));
-    (plate(y) && empty(y + 1), ground)
+    (empty(y) && empty(y + 1), ground)
 }
 
-/// The pad, or the nearest spot round it with room to stand. `free` says of a spot whether a body fits
+/// `over` a pad, or the nearest spot round it with room to stand. `free` says of a spot whether a body fits
 /// there and whether there is ground under it.
-fn safe_spot(pad: [i32; 3], free: impl Fn([i32; 3]) -> (bool, bool)) -> Option<[i32; 3]> {
+fn safe_spot(over: [i32; 3], free: impl Fn([i32; 3]) -> (bool, bool)) -> Option<[i32; 3]> {
     let mut spots: Vec<(i32, [i32; 3])> = Vec::new();
     for dx in -3..=3i32 {
         for dz in -3..=3i32 {
             for dy in -1..=2i32 {
                 let away = dx * dx + dz * dz + 2 * dy * dy;
-                spots.push((away, [pad[0] + dx, pad[1] + dy, pad[2] + dz]));
+                spots.push((away, [over[0] + dx, over[1] + dy, over[2] + dz]));
             }
         }
     }

@@ -1,5 +1,5 @@
 {
-  "parent": "ringworld_teleports:block/pad",
+  "parent": "ringworld_teleports:block/receiver",
   "textures": {
     "inlay": "ringworld_teleports:block/receiver_idle"
   }

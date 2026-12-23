@@ -6,7 +6,7 @@ own, and step on.
 
 ## Receivers
 
-Each biome the ring guarantees has one **receiver pad**, with a glowing cyan ring, near the middle of its stretch: on a
+Each biome the ring guarantees has one **receiver pad**, with a glowing cyan ring, near the middle of its stretch: level with the floor of a
 round platform with four lamps, afloat on the oceans. A cave biome's receiver is in a chamber in the cave; a ladder goes
 down to it from two lamps on the surface.
 
@@ -18,7 +18,7 @@ In a world you already played, a receiver is only built where nothing was built 
 
 ## Transmitters
 
-Craft a **transmitter pad** from 8 diamonds around an Eye of Ender. Mine it with an iron pickaxe or better.
+Craft a **transmitter pad** from 8 diamonds around an Eye of Ender. Any pickaxe mines it.
 
 - Right-click it and put a disc in its slot. The ring on the pad turns from grey to amber.
 - Stand on it for a second and a half and you are at the disc's receiver. If something is in the way there, you arrive

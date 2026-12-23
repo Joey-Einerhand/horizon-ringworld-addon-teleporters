@@ -12,22 +12,9 @@
   "default_state": {
     "state": "idle"
   },
-  "shapes": {
-    "default": [
-      [
-        0,
-        0,
-        0,
-        1,
-        0.125,
-        1
-      ]
-    ]
-  },
   "properties": {
     "light": 9,
     "sounds": "minecraft:copper_block",
-    "occludes": false,
     "push_reaction": "IMMOVEABLE"
   },
   "item": false
