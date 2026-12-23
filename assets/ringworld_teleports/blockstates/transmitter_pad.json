@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "state=empty": {
+      "model": "ringworld_teleports:block/transmitter_empty"
+    },
+    "state=linked": {
+      "model": "ringworld_teleports:block/transmitter_linked"
+    },
+    "state=charging": {
+      "model": "ringworld_teleports:block/transmitter_charging"
+    }
+  }
+}

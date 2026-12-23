@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ringworld_teleports:item/teleport_disc"
+  }
+}

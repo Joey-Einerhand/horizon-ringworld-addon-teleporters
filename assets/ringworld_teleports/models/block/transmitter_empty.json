@@ -1,0 +1,6 @@
+{
+  "parent": "ringworld_teleports:block/pad",
+  "textures": {
+    "inlay": "ringworld_teleports:block/transmitter_empty"
+  }
+}

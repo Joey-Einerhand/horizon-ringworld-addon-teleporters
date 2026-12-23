@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "state=idle": {
+      "model": "ringworld_teleports:block/receiver_idle"
+    },
+    "state=arrival": {
+      "model": "ringworld_teleports:block/receiver_arrival"
+    }
+  }
+}

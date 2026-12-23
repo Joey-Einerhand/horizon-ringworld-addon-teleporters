@@ -1,0 +1,19 @@
+{
+  "parent": "ringworld_teleports:root",
+  "display": {
+    "icon": {
+      "id": "ringworld_teleports:teleport_disc"
+    },
+    "title": {
+      "translate": "advancements.ringworld_teleports.disc.title"
+    },
+    "description": {
+      "translate": "advancements.ringworld_teleports.disc.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

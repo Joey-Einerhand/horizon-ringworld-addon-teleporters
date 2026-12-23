@@ -1,0 +1,19 @@
+{
+  "parent": "ringworld_teleports:travelled",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherrack"
+    },
+    "title": {
+      "translate": "advancements.ringworld_teleports.long_distance.title"
+    },
+    "description": {
+      "translate": "advancements.ringworld_teleports.long_distance.description"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

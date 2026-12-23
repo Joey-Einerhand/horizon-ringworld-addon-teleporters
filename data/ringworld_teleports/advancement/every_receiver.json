@@ -1,0 +1,20 @@
+{
+  "parent": "ringworld_teleports:disc",
+  "display": {
+    "icon": {
+      "id": "minecraft:recovery_compass"
+    },
+    "title": {
+      "translate": "advancements.ringworld_teleports.every_receiver.title"
+    },
+    "description": {
+      "translate": "advancements.ringworld_teleports.every_receiver.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[package]
+name = "mod-ringworld-teleports"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# The pinned SDK's API crate. The launcher adds the ringworld mod itself (horizon-mod.toml's
+# [dependencies]) as the crate `ringworld`.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }

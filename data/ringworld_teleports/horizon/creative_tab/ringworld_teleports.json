@@ -1,0 +1,7 @@
+{
+  "title": "itemGroup.ringworld_teleports",
+  "icon": "ringworld_teleports:transmitter_pad",
+  "items": [
+    "ringworld_teleports:transmitter_pad"
+  ]
+}

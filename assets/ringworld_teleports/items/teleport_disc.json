@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "ringworld_teleports:item/teleport_disc"
+  }
+}

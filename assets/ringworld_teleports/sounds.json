@@ -1,0 +1,26 @@
+{
+  "charge": {
+    "subtitle": "subtitles.ringworld_teleports.charge",
+    "sounds": [
+      "ringworld_teleports:charge"
+    ]
+  },
+  "send": {
+    "subtitle": "subtitles.ringworld_teleports.send",
+    "sounds": [
+      "ringworld_teleports:send"
+    ]
+  },
+  "arrive": {
+    "subtitle": "subtitles.ringworld_teleports.arrive",
+    "sounds": [
+      "ringworld_teleports:arrive"
+    ]
+  },
+  "receiver_disc": {
+    "subtitle": "subtitles.ringworld_teleports.receiver_disc",
+    "sounds": [
+      "ringworld_teleports:receiver_disc"
+    ]
+  }
+}
