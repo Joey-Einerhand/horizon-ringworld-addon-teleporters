@@ -86,8 +86,8 @@ pub fn built(id: &str) -> bool {
         "ladder", "furnace", "crafting_table", "hopper", "piston", "redstone_wire", "glazed", "_pad",
     ];
     let path = id.rsplit(':').next().unwrap_or(id);
-    // Carpets that grow.
-    path != "moss_carpet" && path != "pale_moss_carpet" && PARTS.iter().any(|p| path.contains(p))
+    // Carpets that grow, and the boulders of the old growth taiga.
+    !["moss_carpet", "pale_moss_carpet", "mossy_cobblestone"].contains(&path) && PARTS.iter().any(|p| path.contains(p))
 }
 
 pub fn encode(sites: &[Site]) -> String {
@@ -204,7 +204,7 @@ mod tests {
     fn buildings_are_told_from_ground() {
         let built_ = ["oak_planks", "cobblestone", "dirt_path", "white_bed", "deepslate_tiles", "chest"];
         assert!(built_.iter().all(|b| built(&format!("minecraft:{b}"))));
-        let ground = ["grass_block", "oak_log", "red_terracotta", "moss_carpet", "gravel", "water", "deepslate", "short_grass"];
+        let ground = ["grass_block", "oak_log", "red_terracotta", "moss_carpet", "mossy_cobblestone", "gravel", "water", "deepslate", "short_grass"];
         assert!(ground.iter().all(|b| !built(&format!("minecraft:{b}"))));
     }
 }
