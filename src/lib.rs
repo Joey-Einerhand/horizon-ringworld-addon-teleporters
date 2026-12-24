@@ -11,7 +11,7 @@ pub mod transmitter;
 use mod_api::{
     BlockEntityPart, BlockEntityTickEvent, BlockEntityTickReply, BlockEntityTicksEvent, BlockPart, ClientHost, Command,
     Flow, Hooks, Host, HostSide, InteractionResult, MenuContainer, MenuPart, MenuSlotRulesEvent, ModContainer, RegisterCommandsEvent, Registrar,
-    RegistrationContext, RunModCommandEvent, Screen, ScreenDrawEvent, ScreenEvent, ScreenSlot, ServerHost,
+    RegistrationContext, RunModCommandEvent, Screen, ScreenDrawEvent, ScreenEvent, ServerHost,
     ServerStoppedEvent, ServerStoppingEvent, ServerTickEvent, ServerTickPhase, Text, UseItemOnBlockEvent, UsePhase, UseWithoutItemEvent,
 };
 
@@ -58,7 +58,7 @@ impl BlockEntityPart for Transmitter {
         Some(Screen {
             width: 176.0,
             height: 144.0,
-            slots: vec![Some(ScreenSlot { position: DISC_SLOT, ..Default::default() })],
+            slots: vec![Some(DISC_SLOT)],
             inventory_x: 8.0,
             inventory_y: 62.0,
             ..Default::default()
