@@ -4,11 +4,15 @@ A companion mod for [Ringworld](https://github.com/Joey-Einerhand/horizon-ringwo
 Every biome of a Ringworld has a receiver pad somewhere. Take a disc from it, put the disc in a transmitter pad of your
 own, and step on.
 
+![A transmitter pad on a meadow](docs/pictures/transmitter.jpg)
+
 ## Receivers
 
 Each biome the ring guarantees has one **receiver pad**, with a glowing cyan ring, near the middle of its stretch: level with the floor of a
 round platform with four lamps, afloat on the oceans. A cave biome's receiver is in a chamber in the cave; a ladder goes
 down to it from two lamps on the surface.
+
+![A receiver with its four lamps](docs/pictures/receiver.jpg)
 
 - Come within 40 blocks and the receiver is on your Atlas, as a cyan portal marker.
 - Right-click it for a **teleport disc** linked to it. Take as many as you like.
@@ -38,7 +42,8 @@ A disc moves one kind of thing. Craft it with another item to change what; it st
 
 ## Good to know
 
-- Install it together with Ringworld, on the server and on every client. It does nothing in worlds that aren't a ring.
+- Put `ringworld_teleports-0.1.0.hmod` from the [latest release](https://github.com/Joey-Einerhand/horizon-ringworld-addon-teleporters/releases/latest)
+  in `horizon-native-mods`, beside [Ringworld](https://github.com/Joey-Einerhand/horizon-ringworld-mod-claude), on the server and on every client. It does nothing in worlds that aren't a ring.
 - `/ringworld_teleports receivers` (operators) lists every receiver and where it is.
 
 ## Building
